@@ -1,0 +1,36 @@
+# .htaccess file for cPanel deployment
+# Place this in your public_html/ directory
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Rewrite /api/* requests to /backend/api/* (lowercase backend)
+    # This handles the API routing for the React frontend
+    RewriteRule ^api/(.*)$ backend/api/$1 [L,QSA,NC]
+    
+    # If the folder is named "Backend" (capital B), use this instead:
+    # RewriteRule ^api/(.*)$ Backend/api/$1 [L,QSA,NC]
+    
+    # Handle React Router - redirect all non-file/directory requests to index.html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/backend/
+    RewriteCond %{REQUEST_URI} !^/Backend/
+    RewriteRule ^(.*)$ /index.html [L,QSA]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set proper MIME types
+<IfModule mod_mime.c>
+    AddType application/javascript js
+    AddType application/json json
+</IfModule>

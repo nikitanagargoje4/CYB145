@@ -1,0 +1,85 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Redirect non-www to www
+RewriteCond %{HTTP_HOST} ^cybaemtech\.com [NC]
+RewriteRule ^(.*)$ https://www.cybaemtech.com/$1 [R=301,L]
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://www.cybaemtech.com/$1 [R=301,L]
+
+# API Routes - Handle admin panel API calls (Updated with all endpoints)
+RewriteCond %{REQUEST_URI} ^/api/auth
+RewriteRule ^api/auth(.*)$ /backend/api/auth.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/blogs  
+RewriteRule ^api/blogs(.*)$ /backend/api/blogs.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/media
+RewriteRule ^api/media(.*)$ /backend/api/media.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/contact
+RewriteRule ^api/contact(.*)$ /backend/api/contact.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/job-application
+RewriteRule ^api/job-application(.*)$ /backend/api/job-application.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/jobs
+RewriteRule ^api/jobs(.*)$ /backend/api/jobs.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/public-blogs
+RewriteRule ^api/public-blogs(.*)$ /backend/api/public-blogs.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/gallery
+RewriteRule ^api/gallery(.*)$ /backend/api/gallery.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/comments
+RewriteRule ^api/comments(.*)$ /backend/api/comments.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/job-applications-admin
+RewriteRule ^api/job-applications-admin(.*)$ /backend/api/job-applications-admin.php$1 [L,QSA]
+
+# Redirect all requests to index.html (React SPA Fix)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_URI} !^/backend/
+RewriteRule ^ /index.html [L,QSA]
+
+# Block Access to .htaccess
+<Files .htaccess>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Prevent Directory Browsing
+Options -Indexes
+
+# Enable Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType application/json "access plus 1 week"
+</IfModule>
+
+# Enable Gzip Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json
+</IfModule>
+
+# Handle 404 Errors
+ErrorDocument 404 /index.html
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the "ea-php81" package as the default "PHP" programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

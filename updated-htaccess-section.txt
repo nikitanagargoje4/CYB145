@@ -1,0 +1,32 @@
+# API Routes - Handle admin panel API calls (Fixed)
+RewriteCond %{REQUEST_URI} ^/api/auth
+RewriteRule ^api/auth(.*)$ /backend/api/auth.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/blogs  
+RewriteRule ^api/blogs(.*)$ /backend/api/blogs.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/media
+RewriteRule ^api/media(.*)$ /backend/api/media.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/contact
+RewriteRule ^api/contact(.*)$ /backend/api/contact.php$1 [L,QSA]
+
+# ADD THESE MISSING ROUTES ↓↓↓
+
+RewriteCond %{REQUEST_URI} ^/api/job-application
+RewriteRule ^api/job-application(.*)$ /backend/api/job-application.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/jobs
+RewriteRule ^api/jobs(.*)$ /backend/api/jobs.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/public-blogs
+RewriteRule ^api/public-blogs(.*)$ /backend/api/public-blogs.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/gallery
+RewriteRule ^api/gallery(.*)$ /backend/api/gallery.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/comments
+RewriteRule ^api/comments(.*)$ /backend/api/comments.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_URI} ^/api/job-applications-admin
+RewriteRule ^api/job-applications-admin(.*)$ /backend/api/job-applications-admin.php$1 [L,QSA]
